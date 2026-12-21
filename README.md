@@ -1,0 +1,82 @@
+# Contender Testcontainers NodeJS Module
+
+A [Testcontainers](https://testcontainers.com/) module that runs
+[flashbots/contender](https://github.com/flashbots/contender), the JSON-RPC
+spammer for EVM chains, in Docker for tests.
+
+- **`contender spam` flags** through a fluent, type-safe API, validated as you set them.
+- **One-shot runs and fixed-duration bursts** that resolve with totals and per-second progress.
+- **`withTarget(node)`** points contender at any started container, such as a
+  [Foundry Anvil](https://github.com/hella-labs/foundryanvil-testcontainers-nodejs) node.
+- **Clear failures**: contender's exit code and logs in a `ContenderRunError`.
+
+## Install
+
+Requires Node.js 22+ and Docker.
+
+```bash
+pnpm add -D contender-testcontainers-nodejs @hellaweb3/foundryanvil-testcontainers-nodejs
+```
+
+## Quick start
+
+```ts
+import {
+  AnvilContainer,
+  AnvilOptions,
+} from "@hellaweb3/foundryanvil-testcontainers-nodejs";
+import {
+  ContenderContainer,
+  Scenario,
+  SpamOptions,
+} from "contender-testcontainers-nodejs";
+
+// Interval mining, so contender sees its transactions land.
+const anvil = await new AnvilContainer(
+  new AnvilOptions().mining.withBlockTime(1),
+).start();
+const [{ privateKey }] = await anvil.accounts();
+
+// One-shot: a single spam run to completion.
+const result = await new ContenderContainer(
+  new SpamOptions()
+    .withScenario(Scenario.Transfers)
+    .withPrivateKeys(privateKey!)
+    .withTps(10)
+    .withDuration(2),
+)
+  .withTarget(anvil)
+  .run();
+
+console.log(result.txsSent, result.txsConfirmed, result.txsFailed);
+
+// Fixed-duration burst: --txs-per-second 50 --duration 10.
+await new ContenderContainer(
+  new SpamOptions()
+    .burst({ seconds: 10, tps: 50 })
+    .withPrivateKeys(privateKey!),
+)
+  .withTarget(anvil)
+  .run();
+
+await anvil.stop();
+```
+
+- `SpamOptions`: `contender spam` flags; bad values and conflicts throw at once.
+- `withTarget(anvil)`: joins the node's Docker network and spams it.
+- `run()`: resolves with `txsSent`, `txsConfirmed`, `txsFailed`, `runId` and
+  `progress`; throws `ContenderRunError` if contender fails.
+
+For a node outside Docker, use `SpamOptions.withRpcUrl()` instead of `withTarget()`.
+
+## Development
+
+```bash
+pnpm install
+pnpm test:unit   # no Docker needed
+pnpm check       # build, lint, unit and e2e tests (Docker)
+```
+
+## License
+
+[MIT](LICENSE)
