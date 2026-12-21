@@ -1,6 +1,6 @@
 {
   "name": "@hellaweb3/contender-testcontainers-nodejs",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Fluent, type-safe Testcontainers module for flashbots/contender: validated `contender spam` options, one-shot runs and fixed-duration load bursts against any EVM node, with totals and per-second progress.",
   "keywords": [
     "testcontainers",
