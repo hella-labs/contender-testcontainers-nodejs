@@ -18,7 +18,9 @@
     "lint:check": "eslint \"src/**/*.ts\" \"test/**/*.ts\" --no-error-on-unmatched-pattern",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "check": "pnpm build && pnpm lint && pnpm test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -37,5 +39,8 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "dependencies": {
+    "testcontainers": "^12.2.3"
   }
 }
