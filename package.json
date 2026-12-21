@@ -19,11 +19,14 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
-    "test": "node --test test/*.test.ts",
-    "check": "pnpm build && pnpm lint && pnpm test"
+    "test": "pnpm test:unit && pnpm test:e2e",
+    "check": "pnpm build && pnpm lint && pnpm test",
+    "test:unit": "node --test \"test/unit/**/*.test.ts\"",
+    "test:e2e": "node --test --test-timeout=300000 \"test/e2e/**/*.test.ts\""
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@hellaweb3/foundryanvil-testcontainers-nodejs": "^0.8.0",
     "@types/node": "^26.6.12",
     "@typescript/native": "npm:typescript@^7.1.2",
     "eslint": "^10.17.0",
@@ -35,7 +38,8 @@
     "prettier": "^3.10.3",
     "tsdown": "^0.23.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.76.0",
+    "viem": "^2.58.14"
   },
   "engines": {
     "node": ">=22"

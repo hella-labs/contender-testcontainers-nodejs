@@ -1,0 +1,11 @@
+warning: failed to migrate legacy data dir '/root/.contender' to '/root/.local/state/contender'. You can move it manually or set CONTENDER_DATA_DIR.
+[2m2026-12-21T04:39:04.823793Z[0m [32m INFO[0m data directory: /root/.local/state/contender
+[2m2026-12-21T04:39:04.833675Z[0m [32m INFO[0m no DB found, creating new DB
+[2m2026-12-21T04:39:06.936114Z[0m [32m INFO[0m Timed spammer starting. Sending 20 txs per second.
+[2m2026-12-21T04:39:06.938317Z[0m [32m INFO[0m Created spam run [3mrun_id[0m[2m=[0m1 [3mcampaign_id[0m[2m=[0m"" [3mcampaign_name[0m[2m=[0m"" [3mstage[0m[2m=[0m""
+[2m2026-12-21T04:39:07.943289Z[0m [32m INFO[0m [1mspam_progress[0m[1m{[0m[3mrun_id[0m[2m=[0m1[1m}[0m[2m:[0m {"elapsed_s":1,"txs_sent":0,"txs_confirmed":0,"txs_failed":0,"current_tps":0.0}
+[2m2026-12-21T04:39:08.941053Z[0m [32m INFO[0m [1mspam_progress[0m[1m{[0m[3mrun_id[0m[2m=[0m1[1m}[0m[2m:[0m {"elapsed_s":2,"txs_sent":0,"txs_confirmed":0,"txs_failed":0,"current_tps":0.0}
+[2m2026-12-21T04:39:08.940477Z[0m [32m INFO[0m all spam txs sent successfully
+[2m2026-12-21T04:39:08.964817Z[0m [32m INFO[0m done. run_id: 1
+[2m2026-12-21T04:39:10.940232Z[0m [32m INFO[0m [1mspam_progress[0m[1m{[0m[3mrun_id[0m[2m=[0m1[1m}[0m[2m:[0m {"elapsed_s":4,"txs_sent":39,"txs_confirmed":39,"txs_failed":0,"current_tps":9.8}
+[2m2026-12-21T04:39:11.048650Z[0m [32m INFO[0m [1mspam_progress[0m[1m{[0m[3mrun_id[0m[2m=[0m1[1m}[0m[2m:[0m {"elapsed_s":4,"txs_sent":39,"txs_confirmed":39,"txs_failed":0,"current_tps":9.8}

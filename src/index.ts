@@ -1,14 +1,25 @@
-import { GenericContainer, Wait } from "testcontainers";
-
-export const CONTENDER_IMAGE = "flashbots/contender:0.10.3";
-
-/**
- * Runs one `contender` CLI command (the image's entrypoint) to completion.
- * `start()` resolves once the container has exited successfully.
- */
-export class ContenderContainer extends GenericContainer {
-  constructor(args: string[] = ["--version"], image = CONTENDER_IMAGE) {
-    super(image);
-    this.withCommand(args).withWaitStrategy(Wait.forOneShotStartup());
-  }
-}
+export { ContenderConfigurationError, ContenderRunError } from "./errors.ts";
+export {
+  CONTENDER_EXECUTABLE,
+  DEFAULT_DURATION,
+  DEFAULT_REPORT_INTERVAL,
+  Scenario,
+  type SpamConfiguration,
+  SpamOptions,
+  type SpamRate,
+  TxType,
+} from "./options/spam-options.ts";
+export {
+  type ContenderConfiguration,
+  ContenderContainer,
+  DEFAULT_CONTENDER_IMAGE,
+  DEFAULT_RPC_PORT,
+  type RpcTarget,
+  type SpamResult,
+} from "./container/contender-container.ts";
+export { ContainerExitWaitStrategy } from "./container/exit-wait-strategy.ts";
+export {
+  parseSpamOutput,
+  type SpamOutput,
+  type SpamProgress,
+} from "./container/spam-output.ts";

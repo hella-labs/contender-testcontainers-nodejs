@@ -24,6 +24,15 @@ export default tseslint.config(
       "sonarjs/no-unused-vars": "off",
     },
   },
+  {
+    // Tests target containers on Docker networks: plain-HTTP URLs and
+    // container IP addresses.
+    files: ["test/**/*.ts"],
+    rules: {
+      "sonarjs/no-clear-text-protocols": "off",
+      "sonarjs/no-hardcoded-ip": "off",
+    },
+  },
   // eslint-plugin-n (Node.js): APIs and syntax missing from the oldest Node in
   // `engines`, imports of missing or unlisted packages, src/ importing
   // devDependencies (src/ is checked as the published dist/), process.exit().
@@ -63,7 +72,19 @@ export default tseslint.config(
         "error",
         { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
       ],
-      "@typescript-eslint/no-floating-promises": "warn",
+      "@typescript-eslint/no-floating-promises": [
+        "warn",
+        {
+          // node:test's describe/it return promises the runner tracks.
+          allowForKnownSafeCalls: [
+            {
+              from: "package",
+              package: "node:test",
+              name: ["describe", "it", "test", "suite"],
+            },
+          ],
+        },
+      ],
       "@typescript-eslint/no-unsafe-argument": "warn",
       "prettier/prettier": "error",
     },
