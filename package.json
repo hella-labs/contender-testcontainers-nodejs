@@ -1,16 +1,58 @@
 {
-  "name": "tsdown-starter",
+  "name": "@hellaweb3/contender-testcontainers-nodejs",
+  "version": "0.1.0",
+  "description": "Fluent, type-safe Testcontainers module for flashbots/contender: validated `contender spam` options, one-shot runs and fixed-duration load bursts against any EVM node, with totals and per-second progress.",
+  "keywords": [
+    "testcontainers",
+    "contender",
+    "flashbots",
+    "load-testing",
+    "spammer",
+    "json-rpc",
+    "ethereum",
+    "evm",
+    "anvil",
+    "foundry",
+    "blockchain",
+    "typescript",
+    "nodejs",
+    "docker",
+    "testing",
+    "integration-testing",
+    "e2e-testing"
+  ],
+  "homepage": "https://github.com/hella-labs/contender-testcontainers-nodejs#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hella-labs/contender-testcontainers-nodejs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hella-labs/contender-testcontainers-nodejs/issues"
+  },
+  "license": "MIT",
+  "author": "Chris Anatalio",
   "type": "module",
-  "version": "0.0.0",
-  "private": true,
-  "description": "A simple example library built by tsdown",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
   "exports": {
-    ".": "./dist/index.mjs",
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
     "./package.json": "./package.json"
   },
   "files": [
     "dist"
   ],
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@12.18.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
@@ -22,9 +64,15 @@
     "test": "pnpm test:unit && pnpm test:e2e",
     "check": "pnpm build && pnpm lint && pnpm test",
     "test:unit": "node --test \"test/unit/**/*.test.ts\"",
-    "test:e2e": "node --test --test-timeout=300000 \"test/e2e/**/*.test.ts\""
+    "test:e2e": "node --test --test-timeout=300000 \"test/e2e/**/*.test.ts\"",
+    "prepublishOnly": "pnpm build && pnpm lint:check && pnpm typecheck && pnpm test:unit",
+    "pack:check": "pnpm build && pnpm pack --dry-run"
+  },
+  "dependencies": {
+    "testcontainers": "^12.2.3"
   },
   "devDependencies": {
+    "@arethetypeswrong/core": "^0.18.5",
     "@eslint/js": "^10.0.1",
     "@hellaweb3/foundryanvil-testcontainers-nodejs": "^0.8.0",
     "@types/node": "^26.6.12",
@@ -36,16 +84,10 @@
     "eslint-plugin-sonarjs": "^4.2.3",
     "globals": "^17.15.0",
     "prettier": "^3.10.3",
+    "publint": "^0.3.25",
     "tsdown": "^0.23.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.76.0",
     "viem": "^2.58.14"
-  },
-  "engines": {
-    "node": ">=22"
-  },
-  "dependencies": {
-    "testcontainers": "^12.2.3"
-  },
-  "license": "MIT"
+  }
 }

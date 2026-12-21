@@ -15,7 +15,7 @@ spammer for EVM chains, in Docker for tests.
 Requires Node.js 22+ and Docker.
 
 ```bash
-pnpm add -D contender-testcontainers-nodejs @hellaweb3/foundryanvil-testcontainers-nodejs
+pnpm add -D @hellaweb3/contender-testcontainers-nodejs @hellaweb3/foundryanvil-testcontainers-nodejs
 ```
 
 ## Quick start
@@ -29,7 +29,7 @@ import {
   ContenderContainer,
   Scenario,
   SpamOptions,
-} from "contender-testcontainers-nodejs";
+} from "@hellaweb3/contender-testcontainers-nodejs";
 
 // Interval mining, so contender sees its transactions land.
 const anvil = await new AnvilContainer(
@@ -79,4 +79,4 @@ pnpm check       # build, lint, unit and e2e tests (Docker)
 
 ## License
 
-[MIT](LICENSE)
+Maintained by [Hella Labs](https://hellalabs.dev/) · [MIT](LICENSE)
