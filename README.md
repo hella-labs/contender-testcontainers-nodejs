@@ -1,4 +1,14 @@
-# Contender Testcontainers NodeJS Module
+<div align="center">
+
+<h1>Contender Testcontainers NodeJS Module</h1>
+
+<a href="https://github.com/hella-labs/contender-testcontainers-nodejs/actions/workflows/ci.yml"><img alt="CI Status" src="https://github.com/hella-labs/contender-testcontainers-nodejs/actions/workflows/ci.yml/badge.svg" /></a>
+<a href="https://www.npmjs.com/package/@hellaweb3/contender-testcontainers-nodejs"><img alt="npm version" src="https://img.shields.io/npm/v/%40hellaweb3%2Fcontender-testcontainers-nodejs" /></a>
+<a href="https://www.npmjs.com/package/@hellaweb3/contender-testcontainers-nodejs"><img alt="npm downloads" src="https://img.shields.io/npm/dy/%40hellaweb3%2Fcontender-testcontainers-nodejs" /></a>
+<a href="https://www.npmjs.com/package/@hellaweb3/contender-testcontainers-nodejs"><img alt="Node.js version" src="https://img.shields.io/node/v/%40hellaweb3%2Fcontender-testcontainers-nodejs?logo=nodedotjs&logoColor=white&color=5fa04e" /></a>
+<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/npm/l/%40hellaweb3%2Fcontender-testcontainers-nodejs" /></a>
+
+</div>
 
 A [Testcontainers](https://testcontainers.com/) module that runs
 [flashbots/contender](https://github.com/flashbots/contender), the JSON-RPC
