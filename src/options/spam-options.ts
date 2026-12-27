@@ -1,4 +1,5 @@
 import { ContenderConfigurationError } from "../errors.ts";
+import { privateKeys, rpcUrl, testFile } from "./validation.ts";
 
 /** Executable started in the container. */
 export const CONTENDER_EXECUTABLE = "contender";
@@ -55,7 +56,6 @@ export interface SpamConfiguration {
 
 const SCENARIOS = new Set<string>(Object.values(Scenario));
 const TX_TYPES = new Set<string>(Object.values(TxType));
-const PRIVATE_KEY = /^0x[0-9a-fA-F]{64}$/;
 const ENV_KEY = /^[A-Za-z_]\w*$/;
 
 type ValueFlag =
@@ -120,56 +120,26 @@ export class SpamOptions {
   }
 
   /** A scenario file inside the image, e.g. `"scenario:simple.toml"` ([TESTFILE]). */
-  public withScenarioFile(testFile: string): this {
-    if (typeof testFile !== "string" || testFile.trim() === "") {
-      throw this.error(
-        "withScenarioFile",
-        "requires a non-empty scenario file",
-      );
-    }
+  public withScenarioFile(scenarioFile: string): this {
+    const file = testFile("SpamOptions.withScenarioFile", scenarioFile);
     if (this.#scenario !== undefined) {
       throw this.error(
         "withScenarioFile",
         `conflicts with withScenario("${this.#scenario}"); contender runs one scenario`,
       );
     }
-    this.#scenarioFile = testFile;
+    this.#scenarioFile = file;
     return this;
   }
 
   /** JSON-RPC URL of the node to spam (`--rpc-url`). For a container, prefer `ContenderContainer.withTarget()`. */
   public withRpcUrl(url: string): this {
-    let parsed: URL | undefined;
-    try {
-      parsed = new URL(url);
-    } catch {
-      parsed = undefined;
-    }
-    if (
-      !parsed ||
-      !["http:", "https:", "ws:", "wss:"].includes(parsed.protocol)
-    ) {
-      throw this.error(
-        "withRpcUrl",
-        `--rpc-url must be an http(s) or ws(s) URL, got "${String(url)}"`,
-        "--rpc-url",
-      );
-    }
-    return this.set("--rpc-url", url);
+    return this.set("--rpc-url", rpcUrl("SpamOptions.withRpcUrl", url));
   }
 
   /** Keys that fund the spammer accounts (`--priv-key`, repeatable). */
   public withPrivateKeys(...keys: string[]): this {
-    for (const key of keys) {
-      if (typeof key !== "string" || !PRIVATE_KEY.test(key)) {
-        throw this.error(
-          "withPrivateKeys",
-          "--priv-key must be a 0x-prefixed 32-byte hex string",
-          "--priv-key",
-        );
-      }
-    }
-    this.#privateKeys.push(...keys);
+    this.#privateKeys.push(...privateKeys("SpamOptions.withPrivateKeys", keys));
     return this;
   }
 

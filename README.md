@@ -79,6 +79,33 @@ await anvil.stop();
 
 For a node outside Docker, use `SpamOptions.withRpcUrl()` instead of `withTarget()`.
 
+## Setup only
+
+`contender setup <testfile>` deploys a scenario's contracts and runs its
+one-time setup transactions, without spamming:
+
+```ts
+import {
+  ContenderSetupContainer,
+  SetupOptions,
+} from "@hellaweb3/contender-testcontainers-nodejs";
+
+const setup = await new ContenderSetupContainer(
+  new SetupOptions("scenario:simple.toml").withPrivateKeys(privateKey!),
+)
+  .withTarget(anvil)
+  .run();
+
+console.log(setup.exitCode, setup.logs);
+```
+
+- `SetupOptions`: the required scenario file, `withRpcUrl()` (`--rpc-url`) and
+  `withPrivateKeys()` (`--priv-key`), validated like `SpamOptions`.
+- `build()` returns the command line without Docker:
+  `["contender", "setup", "--priv-key", "0x…", "scenario:simple.toml"]`.
+- contender's database lives inside the container and is removed with it;
+  the contracts stay deployed on the node.
+
 ## Development
 
 ```bash

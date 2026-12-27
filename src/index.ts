@@ -10,6 +10,10 @@ export {
   TxType,
 } from "./options/spam-options.ts";
 export {
+  type SetupConfiguration,
+  SetupOptions,
+} from "./options/setup-options.ts";
+export {
   type ContenderConfiguration,
   ContenderContainer,
   DEFAULT_CONTENDER_IMAGE,
@@ -17,9 +21,16 @@ export {
   type RpcTarget,
   type SpamResult,
 } from "./container/contender-container.ts";
+export {
+  type ContenderSetupConfiguration,
+  ContenderSetupContainer,
+  DEFAULT_SETUP_TIMEOUT_MS,
+  type SetupResult,
+} from "./container/contender-setup-container.ts";
 export { ContainerExitWaitStrategy } from "./container/exit-wait-strategy.ts";
 export {
   parseSpamOutput,
   type SpamOutput,
   type SpamProgress,
+  stripAnsi,
 } from "./container/spam-output.ts";

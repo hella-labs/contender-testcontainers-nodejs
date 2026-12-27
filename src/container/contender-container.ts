@@ -1,6 +1,6 @@
 import { text } from "node:stream/consumers";
 import { GenericContainer, type StartedTestContainer } from "testcontainers";
-import { ContenderConfigurationError, ContenderRunError } from "../errors.ts";
+import { ContenderRunError } from "../errors.ts";
 import {
   CONTENDER_EXECUTABLE,
   type SpamConfiguration,
@@ -8,29 +8,29 @@ import {
 } from "../options/spam-options.ts";
 import { ContainerExitWaitStrategy } from "./exit-wait-strategy.ts";
 import { parseSpamOutput, type SpamOutput } from "./spam-output.ts";
+import {
+  checkTargetPort,
+  errorMessage,
+  resolveRpc,
+  type RpcTarget,
+  tail,
+  type Target,
+} from "./target.ts";
+
+export { DEFAULT_RPC_PORT, type RpcTarget } from "./target.ts";
 
 /** Default image; any image with `contender` on its `PATH` works. */
 export const DEFAULT_CONTENDER_IMAGE = "flashbots/contender:0.10.3";
-/** JSON-RPC port assumed for {@link ContenderContainer.withTarget} targets. */
-export const DEFAULT_RPC_PORT = 8545;
 
 /** Seconds a block is assumed to take when sizing the timeout of per-block runs. */
 const ASSUMED_BLOCK_SECONDS = 12;
 /** Funding, setup and receipt collection on top of the spam itself. */
 const TIMEOUT_SLACK_MS = 120_000;
-const LOG_TAIL_LINES = 30;
-const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]", "0.0.0.0"]);
-
-/**
- * A started container serving JSON-RPC, such as `StartedAnvilContainer` from
- * `@hellaweb3/foundryanvil-testcontainers-nodejs`.
- */
-export interface RpcTarget {
-  getNetworkNames(): string[];
-  getIpAddress(networkName: string): string;
-  /** Port the node listens on inside its container (anvil's `configuration.port`). */
-  readonly configuration?: { readonly port: number };
-}
+const NAMES = {
+  container: "ContenderContainer",
+  options: "SpamOptions",
+  verb: "spam",
+} as const;
 
 /** {@link SpamConfiguration} with the node contender spams. */
 export interface ContenderConfiguration extends SpamConfiguration {
@@ -56,7 +56,7 @@ export interface SpamResult extends SpamOutput {
  */
 export class ContenderContainer extends GenericContainer {
   private readonly options: SpamOptions;
-  private target?: { node: RpcTarget; port?: number };
+  private target?: Target;
   private readonly exitStrategy = new ContainerExitWaitStrategy();
   private configuration?: ContenderConfiguration;
 
@@ -84,15 +84,7 @@ export class ContenderContainer extends GenericContainer {
    * defaults to the target's `configuration.port`, else 8545.
    */
   public withTarget(target: RpcTarget, port?: number): this {
-    if (
-      port !== undefined &&
-      (!Number.isInteger(port) || port < 1 || port > 65_535)
-    ) {
-      throw new ContenderConfigurationError(
-        `ContenderContainer.withTarget(): port must be an integer in 1..65535, got ${String(port)}`,
-        { flag: "--rpc-url" },
-      );
-    }
+    checkTargetPort(NAMES.container, port);
     this.target = { node: target, port };
     this.configuration = undefined;
     return this;
@@ -104,32 +96,12 @@ export class ContenderContainer extends GenericContainer {
    */
   public prepare(): ContenderConfiguration {
     if (this.configuration) return this.configuration;
-    let rpcUrl: string | undefined;
-    let networkMode: string | undefined;
-    if (this.target) {
-      const own = this.options.build().rpcUrl;
-      if (own !== undefined) {
-        throw new ContenderConfigurationError(
-          `ContenderContainer.withTarget(): conflicts with SpamOptions.withRpcUrl("${own}"); use one`,
-          { flag: "--rpc-url" },
-        );
-      }
-      ({ rpcUrl, networkMode } = resolveTarget(this.target));
-    }
+    const { rpcUrl, networkMode } = resolveRpc(
+      NAMES,
+      this.target,
+      this.options.build().rpcUrl,
+    );
     const spam = this.options.build({ rpcUrl });
-    if (spam.rpcUrl === undefined) {
-      throw new ContenderConfigurationError(
-        "ContenderContainer: no node to spam; set SpamOptions.withRpcUrl() or ContenderContainer.withTarget()",
-        { flag: "--rpc-url" },
-      );
-    }
-    const host = new URL(spam.rpcUrl).hostname;
-    if (networkMode === undefined && LOOPBACK_HOSTS.has(host)) {
-      throw new ContenderConfigurationError(
-        `ContenderContainer: --rpc-url ${spam.rpcUrl} points inside the contender container itself; for a node in a container use withTarget(), for one on the host use host.docker.internal`,
-        { flag: "--rpc-url" },
-      );
-    }
 
     if (networkMode !== undefined) this.withNetworkMode(networkMode);
     this.withEntrypoint([CONTENDER_EXECUTABLE]);
@@ -139,7 +111,7 @@ export class ContenderContainer extends GenericContainer {
     );
     this.configuration = Object.freeze({
       ...spam,
-      rpcUrl: spam.rpcUrl,
+      rpcUrl,
       networkMode,
     });
     return this.configuration;
@@ -164,7 +136,7 @@ export class ContenderContainer extends GenericContainer {
       started = await this.start();
     } catch (error: unknown) {
       throw new ContenderRunError(
-        `Failed to run contender: ${message(error)}\nCommand: ${command.join(" ")}`,
+        `Failed to run contender: ${errorMessage(error)}\nCommand: ${command.join(" ")}`,
         { command, cause: error },
       );
     }
@@ -186,34 +158,10 @@ export class ContenderContainer extends GenericContainer {
   }
 }
 
-function resolveTarget({ node, port }: { node: RpcTarget; port?: number }): {
-  rpcUrl: string;
-  networkMode: string;
-} {
-  const networkMode = node.getNetworkNames().at(0);
-  if (networkMode === undefined) {
-    throw new ContenderConfigurationError(
-      "ContenderContainer.withTarget(): the target is not attached to any Docker network",
-      { flag: "--rpc-url" },
-    );
-  }
-  const ip = node.getIpAddress(networkMode);
-  const targetPort = port ?? node.configuration?.port ?? DEFAULT_RPC_PORT;
-  return { rpcUrl: `http://${ip}:${targetPort}`, networkMode };
-}
-
 function timeoutMs(spam: SpamConfiguration): number {
   const seconds =
     spam.rate.per === "second"
       ? spam.duration
       : spam.duration * ASSUMED_BLOCK_SECONDS;
   return seconds * 1000 + TIMEOUT_SLACK_MS;
-}
-
-function tail(logs: string): string {
-  return logs.trimEnd().split("\n").slice(-LOG_TAIL_LINES).join("\n");
-}
-
-function message(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
 }

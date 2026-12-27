@@ -24,9 +24,14 @@ const ANSI = /\u001b\[[0-9;]*[A-Za-z]/g;
 const PROGRESS = /spam_progress\{run_id=(\d+)\}:\s*(\{.*\})\s*$/;
 const RUN_ID = /\brun_id[=:]\s*(\d+)/;
 
+/** Container output without ANSI colours. */
+export function stripAnsi(raw: string): string {
+  return raw.replace(ANSI, "");
+}
+
 /** Parses contender's output (logs and `--report-interval` JSON lines). */
 export function parseSpamOutput(raw: string): SpamOutput {
-  const logs = raw.replace(ANSI, "");
+  const logs = stripAnsi(raw);
   const progress: SpamProgress[] = [];
   let runId: number | undefined;
   for (const line of logs.split("\n")) {
