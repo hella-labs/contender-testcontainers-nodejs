@@ -178,7 +178,7 @@ importers:
         version: 10.0.1(eslint@10.17.0)
       '@hellaweb3/foundryanvil-testcontainers-nodejs':
         specifier: ^0.8.0
-        version: 0.8.0(@typescript/typescript6@6.0.2)(bare-buffer@3.7.4)
+        version: 0.8.1(@typescript/typescript6@6.0.2)(bare-buffer@3.7.4)
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -299,8 +299,8 @@ packages:
     engines: {node: '>=6'}
     hasBin: true
 
-  '@hellaweb3/foundryanvil-testcontainers-nodejs@0.8.0':
-    resolution: {integrity: sha512-9MSfqqPA/3XYewKbTGnx4q7pLNbfbqJPgstK4tdAj/P+LR2H7Wd+qtOWF5Lt9jS7JnHmAXKG8KB7dNJq63dvRg==}
+  '@hellaweb3/foundryanvil-testcontainers-nodejs@0.8.1':
+    resolution: {integrity: sha512-EM6mSnbHyDnhNBEldYf2fzQM8yjDmB+UJjik/ivbsVPincOfiv3cE27JiaFH6ucj14wSM3fA67ueIhDHy7Bmug==}
     engines: {node: '>=22'}
 
   '@humanfs/core@0.19.2':
@@ -1759,7 +1759,7 @@ snapshots:
       protobufjs: 7.6.6
       yargs: 17.7.3
 
-  '@hellaweb3/foundryanvil-testcontainers-nodejs@0.8.0(@typescript/typescript6@6.0.2)(bare-buffer@3.7.4)':
+  '@hellaweb3/foundryanvil-testcontainers-nodejs@0.8.1(@typescript/typescript6@6.0.2)(bare-buffer@3.7.4)':
     dependencies:
       testcontainers: 12.2.3(bare-buffer@3.7.4)
       viem: 2.58.14(@typescript/typescript6@6.0.2)
