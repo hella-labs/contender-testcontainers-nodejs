@@ -220,7 +220,7 @@ importers:
         version: 8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0)(typescript@7.1.2)
       viem:
         specifier: ^2.58.14
-        version: 2.58.14(@typescript/typescript6@6.0.2)
+        version: 2.58.15(@typescript/typescript6@6.0.2)
 
 packages:
 
@@ -1281,8 +1281,8 @@ packages:
     resolution: {integrity: sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==}
     engines: {node: '>= 0.8.0'}
 
-  ox@0.16.7:
-    resolution: {integrity: sha512-jBxtEv+XdXahtWG9J2Rb+kgqFixNY/d2WahAfOhqrMLQ59x9AazQkq8bsV3JbvY0YCiQIzHWiKS6pYn3tPKqyw==}
+  ox@0.16.9:
+    resolution: {integrity: sha512-uJ2EawUnUfoa3D1asTyMX3Q2lxyY8yn43Vxq6Ch1c46OUrgpRdQt109so/uIDA6uXJbcUPnHjx2A7W22mMBT9g==}
     peerDependencies:
       fastslhdsa: ^0.1.0
       typescript: '>=5.4.0'
@@ -1604,8 +1604,8 @@ packages:
     resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
     engines: {node: '>=18.12.0'}
 
-  viem@2.58.14:
-    resolution: {integrity: sha512-yPGwlHuYBa1cSAURpQ8wIvShpCkp3fvpoOHqk+WmoeS0xopckS9Jzu2GnJGeirD9v/rFw8Aro+v73+msz4RlMA==}
+  viem@2.58.15:
+    resolution: {integrity: sha512-BJdchHq35RnEjJ6dkjzPQonh55do+Xa3GST77ZZKNhzuu6UEKAvir95ApNc94WQzJ8+Rv5KT6CeYWMcSkSXE4g==}
     peerDependencies:
       mppx: '>=0.17.0'
       typescript: '>=5.0.4'
@@ -1762,7 +1762,7 @@ snapshots:
   '@hellaweb3/foundryanvil-testcontainers-nodejs@0.8.0(@typescript/typescript6@6.0.2)(bare-buffer@3.7.4)':
     dependencies:
       testcontainers: 12.2.3(bare-buffer@3.7.4)
-      viem: 2.58.14(@typescript/typescript6@6.0.2)
+      viem: 2.58.15(@typescript/typescript6@6.0.2)
     transitivePeerDependencies:
       - bare-abort-controller
       - bare-buffer
@@ -2613,7 +2613,7 @@ snapshots:
       type-check: 0.4.0
       word-wrap: 1.2.5
 
-  ox@0.16.7(@typescript/typescript6@6.0.2):
+  ox@0.16.9(@typescript/typescript6@6.0.2):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 1.3.0
@@ -3008,7 +3008,7 @@ snapshots:
 
   verkit@0.5.0: {}
 
-  viem@2.58.14(@typescript/typescript6@6.0.2):
+  viem@2.58.15(@typescript/typescript6@6.0.2):
     dependencies:
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
@@ -3016,7 +3016,7 @@ snapshots:
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(@typescript/typescript6@6.0.2)
       isows: 1.0.7(ws@8.23.1)
-      ox: 0.16.7(@typescript/typescript6@6.0.2)
+      ox: 0.16.9(@typescript/typescript6@6.0.2)
       ws: 8.23.1
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
