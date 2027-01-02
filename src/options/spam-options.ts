@@ -52,6 +52,8 @@ export interface SpamConfiguration {
   /** `rate.count * duration`. */
   readonly expectedTransactions: number;
   readonly rpcUrl?: string;
+  /** Whether contender generates a report after spamming (`--report`). */
+  readonly report: boolean;
 }
 
 const SCENARIOS = new Set<string>(Object.values(Scenario));
@@ -100,6 +102,7 @@ export class SpamOptions {
   readonly #env: string[] = [];
   #scenario?: Scenario;
   #scenarioFile?: string;
+  #report = false;
 
   /** A built-in scenario (default {@link Scenario.Transfers}). */
   public withScenario(scenario: Scenario): this {
@@ -231,6 +234,23 @@ export class SpamOptions {
     );
   }
 
+  /**
+   * Generates a report of the run after spamming (`--report`, alias of
+   * `--gen-report`). contender writes it to its data directory inside the
+   * container. Pass `false` to turn it off again.
+   */
+  public withReport(enabled: boolean = true): this {
+    if (typeof enabled !== "boolean") {
+      throw this.error(
+        "withReport",
+        `--report takes a boolean, got ${typeof enabled} ${String(enabled)}`,
+        "--report",
+      );
+    }
+    this.#report = enabled;
+    return this;
+  }
+
   /** Overrides a scenario parameter (`--env KEY=VALUE`). */
   public withEnv(key: string, value: string | number | bigint): this {
     if (typeof key !== "string" || !ENV_KEY.test(key)) {
@@ -277,6 +297,7 @@ export class SpamOptions {
     const rpcIndex = args.indexOf("--rpc-url");
     const insertAt = rpcIndex === -1 ? args.length : rpcIndex + 2;
     args.splice(insertAt, 0, ...priv);
+    if (this.#report) args.push("--report");
     args.push(...env, scenario);
 
     const duration = Number(values.get("--duration") ?? DEFAULT_DURATION);
@@ -291,6 +312,7 @@ export class SpamOptions {
       duration,
       expectedTransactions: Number(count) * duration,
       rpcUrl: values.get("--rpc-url"),
+      report: this.#report,
     });
   }
 

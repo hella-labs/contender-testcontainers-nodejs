@@ -118,6 +118,83 @@ describe("SpamOptions: one-shot spam", () => {
   });
 });
 
+describe("SpamOptions: --report", () => {
+  it("is off by default", () => {
+    const config = new SpamOptions().withTps(1).build();
+    assert.equal(config.report, false);
+    assert.ok(!config.args.includes("--report"));
+  });
+
+  it("withReport() emits --report once, before --env and the scenario", () => {
+    const config = new SpamOptions()
+      .withScenario(Scenario.Erc20)
+      .withRpcUrl("http://node:8545")
+      .withPrivateKeys(KEY)
+      .withTps(5)
+      .withReport()
+      .withReport()
+      .withEnv("a", 1)
+      .build();
+    assert.deepEqual(config.args, [
+      "spam",
+      "--txs-per-second",
+      "5",
+      "--rpc-url",
+      "http://node:8545",
+      "--priv-key",
+      KEY,
+      "--report-interval",
+      "1",
+      "--report",
+      "--env",
+      "a=1",
+      "erc20",
+    ]);
+    assert.equal(config.report, true);
+    assert.deepEqual(config.command, ["contender", ...config.args]);
+  });
+
+  it("is a flag without a value, also with a scenario file", () => {
+    const { args } = new SpamOptions()
+      .withScenarioFile("scenario:simple.toml")
+      .withTps(1)
+      .withReport(true)
+      .build();
+    assert.deepEqual(args.slice(-2), ["--report", "scenario:simple.toml"]);
+  });
+
+  it("withReport(false) turns it off again", () => {
+    const config = new SpamOptions()
+      .withTps(1)
+      .withReport()
+      .withReport(false)
+      .build();
+    assert.equal(config.report, false);
+    assert.ok(!config.args.includes("--report"));
+  });
+
+  it("works with burst()", () => {
+    const { args } = new SpamOptions()
+      .burst({ seconds: 2, tps: 3 })
+      .withReport()
+      .build();
+    assert.deepEqual(args.slice(-2), ["--report", "transfers"]);
+  });
+
+  for (const bad of ["yes", 1, null] as unknown[]) {
+    it(`rejects the non-boolean ${JSON.stringify(bad)}`, () => {
+      assert.throws(
+        () => new SpamOptions().withReport(bad as boolean),
+        (error: unknown) =>
+          configError("--report")(error) &&
+          /SpamOptions\.withReport\(\): --report takes a boolean/.test(
+            (error as Error).message,
+          ),
+      );
+    });
+  }
+});
+
 describe("SpamOptions: fixed-duration bursts", () => {
   it("burst() sets --duration and --txs-per-second together", () => {
     const config = new SpamOptions().burst({ seconds: 10, tps: 50 }).build();

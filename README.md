@@ -73,6 +73,8 @@ await anvil.stop();
 ```
 
 - `SpamOptions`: `contender spam` flags; bad values and conflicts throw at once.
+- `SpamOptions.withReport()`: adds `--report`, so contender generates a report
+  of the run after spamming (inside the container's data directory).
 - `withTarget(anvil)`: joins the node's Docker network and spams it.
 - `run()`: resolves with `txsSent`, `txsConfirmed`, `txsFailed`, `runId` and
   `progress`; throws `ContenderRunError` if contender fails.
